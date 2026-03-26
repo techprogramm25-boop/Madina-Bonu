@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MadinaBonu | 2 Years Celebration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { blue: '#1e40af', gold: '#d4af37', soft: '#f8fafc' }
+                    },
+                    borderRadius: { '4xl': '2rem', '5xl': '3rem' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; color: #1e293b; overflow-x: hidden; }
+        
+        .page-enter { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* PREMIUM ENVELOPE DESIGN */
+        .envelope-container {
+            position: relative; width: 320px; height: 220px;
+            background: #1e40af; border-radius: 0 0 15px 15px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2); cursor: pointer;
+            transition: transform 0.3s; z-index: 10;
+        }
+
+        .flap {
+            position: absolute; top: 0; width: 0; height: 0;
+            border-left: 160px solid transparent; border-right: 160px solid transparent;
+            border-top: 120px solid #3b82f6; transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3;
+        }
+        .envelope-container.open .flap { transform: rotateX(180deg); z-index: 1; }
+
+        .letter {
+            position: absolute; bottom: 10px; left: 10px; width: 300px; height: 200px;
+            background: white; z-index: 2; transition: all 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+            padding: 15px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .envelope-container.open .letter { transform: translateY(-180px) scale(1.1); height: 380px; z-index: 4; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+        /* REALISTIC HAND ANIMATION */
+        .hand-actor {
+            position: fixed; bottom: -400px; right: 20%; width: 300px; z-index: 100;
+            transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1); pointer-events: none;
+        }
+        .hand-move .hand-actor { transform: translateY(-450px) rotate(-10deg); }
+        .hand-open .hand-actor { transform: translateY(-700px); }
+
+        /* REKLAMA OVERLAY */
+        .reklama-box {
+            position: fixed; inset: 0; background: rgba(2, 6, 23, 0.98); z-index: 2000;
+            display: flex; align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+<body x-data="{ 
+    page: 'home', 
+    isOpen: false,
+    showAd: false,
+    handClass: '',
+    gallery: [
+        {id: 1, src: 'https://i.postimg.cc/qRBkzNKX/madina1-.jpg'},
+        {id: 2, src: 'https://i.postimg.cc/tCG9xvWL/madina2.jpg'},
+        {id: 3, src: 'https://i.postimg.cc/Rh5xwq6Y/madina3.jpg'},
+        {id: 4, src: 'https://i.postimg.cc/kGdLBZzZ/madina4.jpg'},
+        {id: 5, src: 'https://i.postimg.cc/RFwD5dhP/madina5.jpg'},
+        {id: 6, src: 'https://i.postimg.cc/dVXHhpTx/madina6.jpg'},
+        {id: 7, src: 'https://i.postimg.cc/c4LXX0Rc/madina7.jpg'},
+        {id: 8, src: 'https://i.postimg.cc/xTZy5HjW/madina8.jpg'},
+        {id: 9, src: 'https://i.postimg.cc/MpRRYFFs/madina9.jpg'}
+    ],
+    celebrate() {
+        this.handClass = 'hand-move';
+        setTimeout(() => {
+            this.isOpen = true;
+            this.handClass = 'hand-open';
+            confetti({ particleCount: 200, spread: 90, origin: { y: 0.7 } });
+        }, 1200);
+    }
+}" :class="handClass">
+
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b z-50">
+        <div class="max-w-7xl mx-auto px-8 h-20 flex justify-between items-center">
+            <div @click="page='home'" class="cursor-pointer">
+                <span class="text-2xl font-black text-brand-blue tracking-tighter">MADINA<span class="font-light italic text-slate-400">BONU</span></span>
+                <p class="text-[8px] font-bold text-blue-600 uppercase tracking-widest">by Yusufxonpro</p>
+            </div>
+            <div class="hidden md:flex gap-10 font-bold uppercase text-xs tracking-widest text-slate-400">
+                <button @click="page = 'home'" :class="page === 'home' ? 'text-brand-blue' : ''">Asosiy</button>
+                <button @click="page = 'gallery'" :class="page === 'gallery' ? 'text-brand-blue' : ''">Galereya</button>
+                <button @click="page = 'story'" :class="page === 'story' ? 'text-brand-blue' : ''">Hikoya</button>
+                <button @click="showAd = true" class="text-blue-500 font-black">Xizmatlar</button>
+            </div>
+            <button @click="page = 'tabrik'; isOpen = false; handClass = ''" class="bg-brand-blue text-white px-6 py-2 rounded-full font-bold shadow-lg transition hover:scale-105">Tabriklash</button>
+        </div>
+    </nav>
+
+    <main class="pt-24">
+
+        <section x-show="page === 'home'" class="page-enter max-w-7xl mx-auto px-8 py-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="space-y-8">
+                    <h1 class="text-8xl font-black text-slate-900 leading-tight tracking-tighter">2 yoshli <br><span class="text-brand-blue">Malika.</span></h1>
+                    <p class="text-xl text-slate-500 leading-relaxed border-l-4 border-brand-blue pl-6 italic">
+                        Ulg'ayishning har bir kuni — bu yangi mo'jiza. Madinabonu endi yanada aqlli, yanada quvnoq va 2 yosh sari dadil qadam tashlamoqda.
+                    </p>
+                    <button @click="page = 'gallery'" class="bg-slate-900 text-white px-10 py-5 rounded-2xl font-bold hover:bg-brand-blue transition shadow-2xl">Arxivni ko'rish</button>
+                </div>
+                <div class="relative">
+                    <img src="https://i.postimg.cc/qRBkzNKX/madina1-.jpg" class="rounded-[4rem] shadow-2xl border-[15px] border-white h-[600px] w-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <section x-show="page === 'gallery'" class="page-enter max-w-7xl mx-auto px-8 py-10 grid md:grid-cols-3 gap-8">
+            <template x-for="item in gallery" :key="item.id">
+                <div @click="showAd = true" class="group relative overflow-hidden rounded-3xl bg-slate-100 aspect-square cursor-pointer">
+                    <img :src="item.src" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+            </template>
+        </section>
+
+        <section x-show="page === 'story'" class="page-enter max-w-7xl mx-auto px-8 py-10">
+            <div class="bg-slate-900 text-white rounded-[4rem] p-12 lg:p-24">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div class="space-y-8">
+                        <h2 class="text-6xl font-black">Madinabonuning Ulg'ayish Yo'li</h2>
+                        <div class="space-y-6 text-slate-400 text-lg leading-relaxed">
+                            <p>
+                                Madinabonu hayotimizga kirib kelgan kundan boshlab, xonadonimizda haqiqiy mo'jizalar boshlandi. Birinchi yoshida u dunyoni o'rganishni boshlagan bo'lsa, endi 2 yoshga qadam qo'yar ekan, u o'zining mustaqil shaxsiyati va o'ziga xos xarakteri bilan barchamizni hayratda qoldirmoqda.
+                            </p>
+                            <p>
+                                U endi nafaqat ranglarni, balki tuyg'ularni ham yaxshi tushunadi. Uning aqlli nigohlarida kelajakdagi katta muvaffaqiyatlar uchquni ko'rinadi. Madina kundan-kunga ulg'ayib, o'zining shirin so'zlari va dadil qadamlari bilan oilamizning haqiqiy faxriga aylanmoqda.
+                            </p>
+                            <p>
+                                Bu sahifa uning kichik qadamlaridan to katta muvaffaqiyatlarigacha bo'lgan yo'lini professional tarzda aks ettirish uchun yaratilgan. Har bir rasm ortida bitta unutilmas hikoya va ulkan mehr yotibdi.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://i.postimg.cc/tCG9xvWL/madina2.jpg" class="rounded-[3rem] grayscale hover:grayscale-0 transition duration-1000">
+                        <div class="absolute -bottom-6 -left-6 bg-brand-blue p-8 rounded-3xl">
+                            <p class="text-4xl font-black">2.0</p>
+                            <p class="text-xs uppercase tracking-widest">Yangi Versiya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section x-show="page === 'tabrik'" class="page-enter text-center py-20 min-h-[800px]">
+            <h2 class="text-6xl font-black mb-4">Maxsus Syurpriz</h2>
+            <p class="text-slate-400 mb-16">Pastdagi tugmani bosing va mo'jizani ko'ring!</p>
+
+            <button x-show="!isOpen" @click="celebrate()" class="bg-blue-600 text-white px-10 py-4 rounded-full font-black shadow-2xl mb-10 animate-bounce">QO'L BILAN OCHISH 🖐️</button>
+
+            <div class="flex justify-center items-center h-[400px]">
+                <div class="envelope-container" :class="isOpen ? 'open' : ''">
+                    <div class="flap"></div>
+                    <div class="letter">
+                        <img src="https://i.postimg.cc/qRBkzNKX/madina1-.jpg" class="w-full h-[280px] object-cover rounded-lg mb-4">
+                        <p class="font-black text-2xl text-slate-800 uppercase">Happy Birthday!</p>
+                        <p class="text-slate-400 text-sm font-bold uppercase tracking-widest">Madinabonu 2.0</p>
+                    </div>
+                </div>
+            </div>
+
+            <img src="https://www.pngmart.com/files/1/Hand-PNG-Transparent-Image.png" class="hand-actor">
+
+            <div x-show="isOpen" class="mt-20">
+                <button @click="isOpen = false; page = 'home'; handClass = ''" class="bg-brand-blue text-white px-12 py-4 rounded-full font-bold shadow-2xl hover:bg-slate-900 transition">
+                    Yopish va Bosh sahifaga qaytish
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <div x-show="showAd" class="reklama-box p-10">
+        <div class="text-center space-y-10 max-w-3xl">
+            <h2 class="text-7xl font-black text-white">YUSUFXONPRO</h2>
+            <p class="text-2xl text-slate-400 leading-relaxed">Siz ham shunday zamonaviy, animatsiyali va interaktiv saytlarni buyurtma qilmoqchimisiz? Biz bilan bog'laning!</p>
+            <div class="py-8 border-y border-white/10">
+                <a href="https://www.yusufxonpro.uz" target="_blank" class="text-5xl font-black text-blue-500 hover:text-white transition">WWW.YUSUFXONPRO.UZ</a>
+            </div>
+            <button @click="showAd = false" class="bg-white text-black px-10 py-4 rounded-full font-black hover:bg-blue-600 hover:text-white transition">ORQAGA QAYTISH</button>
+        </div>
+    </div>
+
+    <footer class="py-20 border-t text-center text-slate-400 text-xs">
+        <p>© 2026 Yusufxonpro tomonidan Madinabonu uchun sevgilar bilan yaratildi.</p>
+    </footer>
+
+</body>
+</html>
